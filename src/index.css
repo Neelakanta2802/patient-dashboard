@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Colors */
+  --bg-color-main: #F6F7F8;
+  --card-bg-white: #FFFFFF;
+  --text-primary: #07263E;
+  --text-secondary: #707070;
+  
+  /* Brand Highlights */
+  --color-accent-mint: #01F0D0;
+  --color-accent-mint-hover: #01D7B7;
+  --color-accent-light-blue: #E0F3FA;
+  --color-accent-pink: #FFE6F1;
+  --color-accent-peach: #FFE6E6;
+  
+  /* Status Colors */
+  --status-high: #E15A5A;
+  --status-low: #64C2E9;
+  --status-normal: #07263E;
+  
+  /* Borders and Shadows */
+  --border-radius-large: 16px;
+  --border-radius-medium: 12px;
+  --border-radius-small: 6px;
+  --border-color-light: #F6F7F8;
+  --border-color-separator: #EDEDED;
+  --box-shadow-subtle: 0px 3px 50px #A3B4C814;
+  --box-shadow-card: 0px 2px 4px #00000005;
+
+  /* Font */
+  --font-family-primary: 'Outfit', sans-serif;
+}
+
+/* Reset & Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-primary);
+  background-color: var(--bg-color-main);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: var(--font-family-primary);
+  border: none;
+  background: none;
+  cursor: pointer;
+  outline: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+input {
+  font-family: var(--font-family-primary);
+  border: none;
+  outline: none;
+}
+
+/* Main Layout Grid */
+.dashboard-container {
+  display: grid;
+  grid-template-columns: 350px 1fr 360px;
+  gap: 32px;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 32px 18px;
+  height: calc(100vh - 120px);
+}
+
+/* Scrollbar styles for modern look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E3E4E6;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C7C8CA;
+}
+
+/* Card Class Utility */
+.card-panel {
+  background-color: var(--card-bg-white);
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--box-shadow-subtle);
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* Responsive Breakdown */
+@media (max-width: 1400px) {
+  .dashboard-container {
+    grid-template-columns: 300px 1fr 320px;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .dashboard-container {
+    grid-template-columns: 280px 1fr;
+    height: auto;
+  }
+  
+  /* Push details section below on medium sizes */
+  .profile-column {
+    grid-column: 1 / span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    grid-template-columns: 1fr;
+    height: auto;
+    padding: 16px;
+  }
+  
+  .profile-column {
+    grid-column: 1;
+    grid-template-columns: 1fr;
+  }
+}
+
+/* App Layout Columns */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.sidebar-column {
+  height: 100%;
+}
+
+.main-column {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.profile-column {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+/* Loading & Error Screens */
+.loading-screen, .error-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 40px;
+  color: var(--text-primary);
+}
+
+.loading-screen p {
+  margin-top: 16px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border-color-separator);
+  border-top-color: var(--color-accent-mint);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.error-message {
+  color: var(--status-high);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
