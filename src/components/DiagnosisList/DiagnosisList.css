@@ -1,0 +1,75 @@
+.diagnosis-list-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.diagnosis-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.diagnosis-table th {
+  background-color: var(--bg-color-main);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 14px 16px;
+  text-align: left;
+}
+
+/* Rounded header bar trick */
+.diagnosis-table th:first-child {
+  border-top-left-radius: var(--border-radius-medium);
+  border-bottom-left-radius: var(--border-radius-medium);
+}
+
+.diagnosis-table th:last-child {
+  border-top-right-radius: var(--border-radius-medium);
+  border-bottom-right-radius: var(--border-radius-medium);
+}
+
+.diagnosis-table td {
+  padding: 18px 16px;
+  font-size: 14px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color-separator);
+  font-weight: 400;
+}
+
+.problem-cell {
+  font-weight: 600 !important;
+}
+
+.diagnosis-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.no-data-cell {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: 30px !important;
+}
+
+/* Status colors */
+.status-pill {
+  font-weight: 500;
+}
+
+.status-under-observation {
+  color: var(--text-primary);
+}
+
+.status-active {
+  color: var(--text-primary);
+}
+
+.status-cured {
+  color: var(--text-primary);
+}
