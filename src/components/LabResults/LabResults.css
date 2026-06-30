@@ -1,0 +1,54 @@
+.lab-results-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.panel-title-lab {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.lab-results-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  max-height: 250px;
+  padding-right: 4px;
+}
+
+.lab-result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  border-radius: var(--border-radius-small);
+  transition: background-color 0.2s ease;
+}
+
+.lab-result-item:hover {
+  background-color: var(--bg-color-main);
+}
+
+.result-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.download-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 50%;
+  color: var(--text-primary);
+  transition: background-color 0.2s ease;
+}
+
+.download-btn:hover {
+  background-color: var(--border-color-separator);
+}
